@@ -3,6 +3,7 @@ name = "vibration-backend"
 version = "1.0.0"
 description = "Ingestion + API backend for the transformer vibration signature system"
 requires-python = ">=3.11"
+license = { text = "Apache-2.0" }
 authors = [{ name = "Vlad Bordei", email = "bordeivlad@gmail.com" }]
 dependencies = [
     "fastapi>=0.110",

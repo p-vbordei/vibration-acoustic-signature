@@ -4,6 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "author": "Vlad Bordei <bordeivlad@gmail.com>",
+  "license": "Apache-2.0",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
