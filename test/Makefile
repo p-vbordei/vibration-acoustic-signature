@@ -14,7 +14,7 @@ test_diagnostic: test_diagnostic.c $(SRC)/diagnostic.c
 	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
 test_baseline_blob: test_baseline_blob.c $(SRC)/baseline_blob.c $(SRC)/diagnostic.c
 	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
-test_telemetry_json: test_telemetry_json.c $(SRC)/telemetry_json.c $(SRC)/diagnostic.c
+test_telemetry_json: test_telemetry_json.c $(SRC)/telemetry_json.c $(SRC)/diagnostic.c $(SRC)/features.c
 	$(CC) $(CFLAGS) $^ -o $@ $(LDLIBS)
 
 run: $(TESTS)
