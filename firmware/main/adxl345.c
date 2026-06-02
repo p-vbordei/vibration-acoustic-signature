@@ -2,7 +2,7 @@
 #include "config.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/task.h"
-#include "rom/ets_sys.h"
+#include "esp_rom_sys.h"
 #include "esp_log.h"
 
 static const char *TAG = "adxl345";
@@ -92,7 +92,7 @@ int adxl345_read_fifo(int16_t (*xyz)[3], int max_samples) {
         xyz[i][0] = (int16_t)((rx[2] << 8) | rx[1]);
         xyz[i][1] = (int16_t)((rx[4] << 8) | rx[3]);
         xyz[i][2] = (int16_t)((rx[6] << 8) | rx[5]);
-        ets_delay_us(6);  // datasheet: >=5 us between FIFO reads
+        esp_rom_delay_us(6);  // datasheet: >=5 us between FIFO reads
     }
     return n;
 }
