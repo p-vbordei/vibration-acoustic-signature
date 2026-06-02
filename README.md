@@ -11,6 +11,11 @@ comparing the live signature against a stored **healthy baseline**.
 > watches harmonics of 50 Hz (50, 100, … 800 Hz); the even (100-based) series
 > carries most of the healthy-state energy.
 
+![Dashboard — live spectrum with harmonic gridlines](docs/images/dashboard-healthy.png)
+
+*Live dashboard against a simulated healthy transformer: the spectrum peaks at
+100 Hz and its harmonics. See the [end-to-end demo](docs/end-to-end-demo.md).*
+
 ## Architecture
 
 Three independent subsystems connected by a versioned MQTT data contract:
@@ -29,8 +34,10 @@ Three independent subsystems connected by a versioned MQTT data contract:
 | 2 | [`backend/`](backend/) | FastAPI, aiomqtt, SQLite | **25 tests passing** |
 | 3 | [`dashboard/`](dashboard/) | React, Vite, TypeScript, uPlot | **builds clean, vitest passing** |
 
-Design & plans: [`docs/superpowers/specs/`](docs/superpowers/specs/) and
-[`docs/superpowers/plans/`](docs/superpowers/plans/).
+**Full documentation** is in [`docs/`](docs/): [architecture](docs/architecture.md) ·
+[data contract](docs/data-contract.md) · [API reference](docs/api.md) ·
+[end-to-end demo](docs/end-to-end-demo.md) · [runbook](docs/runbook.md). Design &
+plans (how it was built): [`docs/superpowers/`](docs/superpowers/).
 
 ## How it works
 
@@ -83,7 +90,9 @@ cd dashboard && npm run test && npm run build   # dashboard (TS)
 
 - **Proven here:** the firmware's signal-processing + diagnostic math (FFT scaling,
   harmonic extraction, baseline z-score, serialization, JSON contract) via host
-  unit tests; the full backend; the dashboard build.
+  unit tests; the **full pipeline run live** — mosquitto → simulated devices →
+  backend (REST + WebSocket) → dashboard — catching a healthy signature (OK, 100 Hz
+  peak) and an injected fault (ALARM, `h300`). See [docs/end-to-end-demo.md](docs/end-to-end-demo.md).
 - **Pending your hardware:** flashing the ESP32-S3, ADXL345 SPI/FIFO/INT timing,
   WiFi/MQTT on-device, and capturing/validating a real transformer baseline.
 
