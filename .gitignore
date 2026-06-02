@@ -1,0 +1,28 @@
+# ESP-IDF build artifacts
+firmware/build/
+firmware/sdkconfig
+firmware/sdkconfig.old
+firmware/managed_components/
+firmware/dependencies.lock
+
+# Host test binaries
+test/test_dsp_core
+test/test_features
+test/test_diagnostic
+test/test_baseline_blob
+test/test_telemetry_json
+test/*.dSYM/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Node / dashboard (subsystem 3)
+node_modules/
+dist/
+.vite/
+
+# OS
+.DS_Store
