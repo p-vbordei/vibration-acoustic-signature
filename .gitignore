@@ -18,6 +18,10 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.pytest_cache/
+
+# SQLite databases
+*.db
 
 # Node / dashboard (subsystem 3)
 node_modules/

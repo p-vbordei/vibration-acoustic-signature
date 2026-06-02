@@ -1,0 +1,18 @@
+[project]
+name = "vibration-backend"
+version = "1.0.0"
+description = "Ingestion + API backend for the transformer vibration signature system"
+requires-python = ">=3.11"
+authors = [{ name = "Vlad Bordei", email = "bordeivlad@gmail.com" }]
+dependencies = [
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.27",
+    "aiomqtt>=2.0",
+    "pydantic>=2.6",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "httpx>=0.27"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
