@@ -104,6 +104,10 @@ cd dashboard && npm run test && npm run build   # dashboard (TS)
 - SNTP for wall-clock timestamps (firmware sends uptime; backend stamps receive time).
 - MQTT TLS + auth; spectrum history / waterfall persistence.
 
+## License
+
+Licensed under the [Apache License 2.0](LICENSE).
+
 ---
 
-**Author:** Vlad Bordei · bordeivlad@gmail.com
+**Author:** Vlad Bordei · bordeivlad@gmail.com · [github.com/p-vbordei](https://github.com/p-vbordei)
